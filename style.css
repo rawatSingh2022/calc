@@ -1,55 +1,302 @@
+/* ═══════════════════════════════════════════════════════════════
+   Calculator — Modern Glassmorphism Design
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #0f0f1a;
+    --color-surface: rgba(255, 255, 255, 0.06);
+    --color-surface-hover: rgba(255, 255, 255, 0.10);
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-text: #f5f5f7;
+    --color-text-muted: rgba(255, 255, 255, 0.5);
+    --color-digit: #1c1c2e;
+    --color-digit-hover: #252540;
+    --color-function: #2a2a45;
+    --color-function-hover: #35355a;
+    --color-operator: #ff9f0a;
+    --color-operator-hover: #ffb340;
+    --color-operator-active: #ffc85c;
+    --color-equals: #ff9f0a;
+    --color-equals-hover: #ffb340;
+    --color-equals-text: #1c1c2e;
+    --color-display-bg: rgba(0, 0, 0, 0.3);
+    --color-ripple: rgba(255, 255, 255, 0.2);
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 14px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --shadow-calculator: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 120px rgba(255, 159, 10, 0.05);
+    --shadow-button: 0 2px 6px rgba(0, 0, 0, 0.2);
+    --shadow-button-active: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --transition-fast: 0.1s ease;
+    --transition-medium: 0.2s ease;
+    --key-size: 72px;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    min-height: 100vh;
+    font-family: var(--font-family);
+    background: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(255, 159, 10, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(120, 80, 255, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 60, 100, 0.04) 0%, transparent 50%);
+    padding: 20px;
+    overflow: hidden;
 }
 
+/* ── Calculator Container ─────────────────────────────────── */
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 340px;
+    background: var(--color-surface);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-calculator);
+    overflow: hidden;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Screen / Display Area ────────────────────────────────── */
+.calculator-screen {
+    background: var(--color-display-bg);
+    padding: 24px 20px 16px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.calculator-history {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    text-align: right;
+    width: 100%;
+    min-height: 1.2em;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .calculator-display {
     width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
     border: none;
     outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: right;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    caret-color: transparent;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
+.calculator-display.flash {
+    animation: displayFlash 0.15s ease;
+}
+
+@keyframes displayFlash {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* ── Keys Grid ────────────────────────────────────────────── */
 .calculator-keys {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+    gap: 10px;
+    padding: 14px;
 }
 
+/* ── Base Key Styles ──────────────────────────────────────── */
 .key {
-    padding: 20px;
-    font-size: 1.5em;
+    position: relative;
+    overflow: hidden;
+    height: var(--key-size);
     border: none;
     outline: none;
-    background: #fff;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-size: 1.35rem;
+    font-weight: 500;
     cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-button);
 }
 
 .key:active {
-    background-color: #eee;
+    transform: scale(0.95);
+    box-shadow: var(--shadow-button-active);
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+/* ── Digit Keys ───────────────────────────────────────────── */
+.key--digit {
+    background-color: var(--color-digit);
+    color: var(--color-text);
 }
 
-[key="equals"] {
+.key--digit:hover {
+    background-color: var(--color-digit-hover);
+}
+
+/* ── Function Keys (AC, +/−, %) ──────────────────────────── */
+.key--function {
+    background-color: var(--color-function);
+    color: var(--color-text);
+    font-size: 1.2rem;
+}
+
+.key--function:hover {
+    background-color: var(--color-function-hover);
+}
+
+/* ── Operator Keys (÷ × − +) ─────────────────────────────── */
+.key--operator {
+    background-color: var(--color-operator);
+    color: var(--color-equals-text);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.key--operator:hover {
+    background-color: var(--color-operator-hover);
+}
+
+.key--operator.active {
+    background-color: #fff;
+    color: var(--color-operator);
+}
+
+/* ── Equals Key ───────────────────────────────────────────── */
+.key--equals {
+    background-color: var(--color-equals);
+    color: var(--color-equals-text);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.key--equals:hover {
+    background-color: var(--color-equals-hover);
+}
+
+/* ── Wide Key (Zero) ──────────────────────────────────────── */
+.key--wide {
     grid-column: span 2;
+    text-align: left;
+    padding-left: 28px;
+}
+
+/* ── Ripple Effect ────────────────────────────────────────── */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleEffect 0.5s ease-out;
+    background: var(--color-ripple);
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ── Focus Styles (Accessibility) ─────────────────────────── */
+.key:focus-visible {
+    outline: 2px solid var(--color-operator);
+    outline-offset: -2px;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%;
+        max-width: 340px;
+        border-radius: var(--radius-md);
+    }
+
+    :root {
+        --key-size: 62px;
+    }
+
+    .calculator-display {
+        font-size: 2.4rem;
+    }
+
+    .calculator-keys {
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+@media (max-height: 640px) {
+    :root {
+        --key-size: 56px;
+    }
+
+    .calculator-screen {
+        min-height: 90px;
+        padding: 16px 16px 12px;
+    }
+
+    .calculator-display {
+        font-size: 2.2rem;
+    }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
