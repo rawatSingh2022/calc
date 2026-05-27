@@ -1,55 +1,310 @@
+/* ============================================================
+   Calculator — Modern CSS Design System
+   Features: CSS Custom Properties, Glassmorphism, Responsive,
+             Animations, Ripple Effects, Dark/Light Theme Ready
+   ============================================================ */
+
+/* --------------- Design Tokens (Custom Properties) --------------- */
+:root {
+  /* Color Palette */
+  --color-bg-primary: #0f0f1a;
+  --color-bg-secondary: #1a1a2e;
+  --color-bg-glass: rgba(255, 255, 255, 0.05);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.1);
+  --color-bg-display: rgba(0, 0, 0, 0.3);
+  --color-bg-number: rgba(255, 255, 255, 0.08);
+  --color-bg-number-hover: rgba(255, 255, 255, 0.15);
+  --color-bg-operator: rgba(255, 165, 0, 0.2);
+  --color-bg-operator-hover: rgba(255, 165, 0, 0.35);
+  --color-bg-function: rgba(255, 255, 255, 0.15);
+  --color-bg-function-hover: rgba(255, 255, 255, 0.25);
+  --color-bg-equals: linear-gradient(135deg, #ff9500, #ff5e3a);
+  --color-bg-equals-hover: linear-gradient(135deg, #ffaa33, #ff7b5c);
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.7);
+  --color-text-operator: #ff9500;
+  --color-text-function: #a0a0b8;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-ripple: rgba(255, 255, 255, 0.3);
+
+  /* Typography */
+  --font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-size-display: 2.8rem;
+  --font-size-key: 1.35rem;
+  --font-weight-display: 300;
+  --font-weight-key: 400;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Sizing */
+  --calculator-width: 380px;
+  --key-height: 72px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 20px;
+  --border-radius-lg: 28px;
+
+  /* Animation */
+  --transition-fast: 120ms ease;
+  --transition-medium: 250ms ease;
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------- Reset & Base --------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background: var(--color-bg-primary);
+  background-image: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(255, 149, 0, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(120, 80, 255, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(0, 180, 255, 0.05) 0%,
+      transparent 50%
+    );
+  color: var(--color-text-primary);
+  overflow: hidden;
 }
 
+/* --------------- Calculator Container (Glassmorphism) --------------- */
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: var(--calculator-width);
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 25px 50px var(--color-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
+  padding: var(--spacing-lg);
+  animation: fadeInUp 0.6s var(--transition-slow) both;
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------- Display --------------- */
 .calculator-display {
-    width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
-    border: none;
-    outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+  width: 100%;
+  height: 100px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-family);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  text-align: right;
+  color: var(--color-text-primary);
+  background: var(--color-bg-display);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  outline: none;
+  caret-color: transparent;
+  cursor: default;
+  transition: background-color var(--transition-medium);
+  letter-spacing: -0.5px;
 }
 
+.calculator-display:focus {
+  background: rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 149, 0, 0.2);
+}
+
+.calculator-display.pulse {
+  animation: displayPulse 0.2s ease-out;
+}
+
+@keyframes displayPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.005);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --------------- Keys Grid --------------- */
 .calculator-keys {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
 }
 
+/* --------------- Key Button Base --------------- */
 .key {
-    padding: 20px;
-    font-size: 1.5em;
-    border: none;
-    outline: none;
-    background: #fff;
-    cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  height: var(--key-height);
+  font-family: var(--font-family);
+  font-size: var(--font-size-key);
+  font-weight: var(--font-weight-key);
+  color: var(--color-text-primary);
+  background: var(--color-bg-number);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
-.key:active {
-    background-color: #eee;
+.key:hover {
+  background: var(--color-bg-number-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+.key:active,
+.key.key-active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-[key="equals"] {
-    grid-column: span 2;
+/* --------------- Function Keys (C, ←) --------------- */
+.key[data-action='clear'],
+.key[data-action='delete'] {
+  color: var(--color-text-function);
+  background: var(--color-bg-function);
+  font-weight: 500;
+}
+
+.key[data-action='clear']:hover,
+.key[data-action='delete']:hover {
+  background: var(--color-bg-function-hover);
+}
+
+/* --------------- Operator Keys (+, −, ×, ÷) --------------- */
+.key[data-action='add'],
+.key[data-action='subtract'],
+.key[data-action='multiply'],
+.key[data-action='divide'] {
+  color: var(--color-text-operator);
+  background: var(--color-bg-operator);
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+.key[data-action='add']:hover,
+.key[data-action='subtract']:hover,
+.key[data-action='multiply']:hover,
+.key[data-action='divide']:hover {
+  background: var(--color-bg-operator-hover);
+}
+
+/* --------------- Equals Key (Accent / CTA) --------------- */
+.key[data-action='equals'] {
+  grid-column: span 2;
+  color: var(--color-text-primary);
+  background: var(--color-bg-equals);
+  font-weight: 600;
+  font-size: 1.6rem;
+  border: none;
+  box-shadow: 0 4px 15px rgba(255, 94, 58, 0.3);
+}
+
+.key[data-action='equals']:hover {
+  background: var(--color-bg-equals-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 94, 58, 0.4);
+}
+
+.key[data-action='equals']:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 8px rgba(255, 94, 58, 0.3);
+}
+
+/* --------------- Ripple Effect --------------- */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-ripple);
+  transform: scale(0);
+  animation: rippleAnimation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* --------------- Responsive --------------- */
+@media (max-width: 480px) {
+  :root {
+    --calculator-width: calc(100vw - 2rem);
+    --key-height: 64px;
+    --font-size-display: 2.2rem;
+    --font-size-key: 1.2rem;
+  }
+
+  .calculator {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+  }
+}
+
+@media (max-height: 700px) {
+  :root {
+    --key-height: 56px;
+    --font-size-display: 2rem;
+  }
+}
+
+/* --------------- Accessibility: Reduced Motion --------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------- Accessibility: Focus Visible --------------- */
+.key:focus-visible {
+  outline: 2px solid var(--color-text-operator);
+  outline-offset: 2px;
 }
