@@ -1,55 +1,287 @@
+/* ============================================
+   Design Tokens (Custom Properties)
+   ============================================ */
+:root {
+    /* Color Palette */
+    --color-bg-gradient-start: #0f0c29;
+    --color-bg-gradient-mid: #302b63;
+    --color-bg-gradient-end: #24243e;
+
+    --color-glass-bg: rgba(255, 255, 255, 0.06);
+    --color-glass-border: rgba(255, 255, 255, 0.12);
+    --color-glass-shadow: rgba(0, 0, 0, 0.25);
+
+    --color-digit-bg: rgba(255, 255, 255, 0.08);
+    --color-digit-hover: rgba(255, 255, 255, 0.14);
+    --color-digit-active: rgba(255, 255, 255, 0.2);
+
+    --color-function-bg: rgba(165, 165, 165, 0.25);
+    --color-function-hover: rgba(165, 165, 165, 0.4);
+    --color-function-active: rgba(165, 165, 165, 0.5);
+
+    --color-operator-bg: rgba(255, 159, 10, 0.85);
+    --color-operator-hover: rgba(255, 159, 10, 1);
+    --color-operator-active: rgba(255, 180, 60, 1);
+    --color-operator-text: #ffffff;
+
+    --color-display-text: #ffffff;
+    --color-expression-text: rgba(255, 255, 255, 0.45);
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-display: 2.75rem;
+    --font-size-expression: 0.95rem;
+    --font-size-key: 1.35rem;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Sizing */
+    --calculator-max-width: 360px;
+    --key-min-height: 64px;
+    --border-radius-sm: 12px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-key: 50%;
+
+    /* Effects */
+    --blur-glass: 20px;
+    --transition-fast: 120ms ease;
+    --transition-medium: 250ms ease;
+
+    /* Key press animation */
+    --key-press-scale: 0.93;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    min-height: 100vh;
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--color-bg-gradient-start), var(--color-bg-gradient-mid), var(--color-bg-gradient-end));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
+/* ============================================
+   Calculator Shell (Glassmorphism)
+   ============================================ */
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.calculator-display {
     width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
-    border: none;
-    outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+    max-width: var(--calculator-max-width);
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow:
+        0 8px 32px var(--color-glass-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease-out;
 }
 
-.calculator-keys {
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   Display
+   ============================================ */
+.calculator-display {
+    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--spacing-xs);
+    user-select: none;
+}
+
+.display-expression {
+    font-size: var(--font-size-expression);
+    color: var(--color-expression-text);
+    min-height: 1.4em;
+    word-break: break-all;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.display-value {
+    font-size: var(--font-size-display);
+    font-weight: 300;
+    color: var(--color-display-text);
+    line-height: 1.2;
+    word-break: break-all;
+    transition: font-size var(--transition-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Shrink font when display value is long */
+.display-value--small {
+    font-size: 1.75rem;
+}
+
+/* ============================================
+   Keypad (CSS Grid)
+   ============================================ */
+.calculator-keypad {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
 }
 
+/* ============================================
+   Key Base Styles
+   ============================================ */
 .key {
-    padding: 20px;
-    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--key-min-height);
+    font-family: var(--font-family);
+    font-size: var(--font-size-key);
+    font-weight: 500;
     border: none;
-    outline: none;
-    background: #fff;
+    border-radius: var(--border-radius-key);
     cursor: pointer;
+    outline: none;
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.key:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.6);
 }
 
 .key:active {
-    background-color: #eee;
+    transform: scale(var(--key-press-scale));
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+/* ============================================
+   Key Variants
+   ============================================ */
+
+/* Digit Keys */
+.key--digit {
+    background: var(--color-digit-bg);
+    color: var(--color-display-text);
 }
 
-[key="equals"] {
+.key--digit:hover {
+    background: var(--color-digit-hover);
+}
+
+.key--digit:active {
+    background: var(--color-digit-active);
+}
+
+/* Wide key (zero) */
+.key--wide {
     grid-column: span 2;
+    border-radius: 100px;
+    justify-content: flex-start;
+    padding-left: 1.75rem;
+}
+
+/* Function Keys (AC, +/−, %) */
+.key--function {
+    background: var(--color-function-bg);
+    color: var(--color-display-text);
+    font-weight: 600;
+}
+
+.key--function:hover {
+    background: var(--color-function-hover);
+}
+
+.key--function:active {
+    background: var(--color-function-active);
+}
+
+/* Operator Keys (÷, ×, −, +, =) */
+.key--operator {
+    background: var(--color-operator-bg);
+    color: var(--color-operator-text);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.key--operator:hover {
+    background: var(--color-operator-hover);
+}
+
+.key--operator:active {
+    background: var(--color-operator-active);
+}
+
+/* Active operator highlight */
+.key--operator.key--active {
+    box-shadow: 0 0 0 2px var(--color-operator-hover), 0 0 16px rgba(255, 159, 10, 0.4);
+    background: var(--color-operator-hover);
+}
+
+/* Equals key */
+.key--equals {
+    font-size: 1.6rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 400px) {
+    :root {
+        --font-size-display: 2.25rem;
+        --font-size-key: 1.15rem;
+        --key-min-height: 56px;
+        --spacing-lg: 1.25rem;
+        --spacing-md: 0.75rem;
+    }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .calculator {
+        animation: none;
+    }
+
+    .key {
+        transition: none;
+    }
+
+    .display-value {
+        transition: none;
+    }
 }
