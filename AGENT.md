@@ -4,7 +4,7 @@
 
 When the incoming request includes either of these fields:
 
-- `fromProral`
+- `fromportal`
 - `source: "portal"`
 
 treat the task as a portal-originated workflow.
