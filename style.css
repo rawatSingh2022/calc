@@ -1,55 +1,282 @@
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+/* ─── CSS Custom Properties (Design Tokens) ───────────────────────────────── */
+
+:root {
+  /* Colors — Dark theme with accent */
+  --color-bg:          #1a1a2e;
+  --color-surface:     #16213e;
+  --color-card:        rgba(255, 255, 255, 0.05);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+
+  --color-text-primary:   #e8e8e8;
+  --color-text-secondary: #8a8a9a;
+  --color-text-accent:    #64ffda;
+
+  --color-digit-bg:     rgba(255, 255, 255, 0.07);
+  --color-digit-hover:  rgba(255, 255, 255, 0.12);
+  --color-function-bg:  rgba(100, 255, 218, 0.12);
+  --color-function-text:#64ffda;
+  --color-operator-bg:  rgba(255, 107, 107, 0.15);
+  --color-operator-text:#ff6b6b;
+  --color-equals-bg:    #64ffda;
+  --color-equals-text:  #1a1a2e;
+
+  --color-display-bg:    rgba(0, 0, 0, 0.25);
+
+  /* Typography */
+  --font-family:  'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Sizing */
+  --calculator-width:  340px;
+  --button-height:     64px;
+  --border-radius:     16px;
+  --border-radius-sm:  12px;
+
+  /* Effects */
+  --shadow-card:  0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-key:   0 2px 4px rgba(0, 0, 0, 0.2);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med:  250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(100, 255, 218, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 107, 107, 0.03) 0%, transparent 50%);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Calculator Container ─────────────────────────────────────────────────── */
+
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: var(--calculator-width);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Display / Screen ─────────────────────────────────────────────────────── */
+
+.calculator-screen {
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  background: var(--color-display-bg);
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.calculator-expression {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  text-align: right;
+  min-height: 1.4em;
+  padding-right: var(--spacing-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
 }
 
 .calculator-display {
-    width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
-    border: none;
-    outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+  display: block;
+  width: 100%;
+  padding: var(--spacing-xs) 0;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  text-align: right;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+/* ─── Keypad Grid ──────────────────────────────────────────────────────────── */
 
 .calculator-keys {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.1);
 }
 
+/* ─── Key Base Styles ──────────────────────────────────────────────────────── */
+
 .key {
-    padding: 20px;
-    font-size: 1.5em;
-    border: none;
-    outline: none;
-    background: #fff;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height);
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 500;
+  border: none;
+  outline: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.key:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-key);
 }
 
 .key:active {
-    background-color: #eee;
+  transform: translateY(0);
+  box-shadow: none;
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+/* ─── Key Variants ─────────────────────────────────────────────────────────── */
+
+.key--digit {
+  background: var(--color-digit-bg);
+  color: var(--color-text-primary);
 }
 
-[key="equals"] {
-    grid-column: span 2;
+.key--digit:hover {
+  background: var(--color-digit-hover);
+}
+
+.key--function {
+  background: var(--color-function-bg);
+  color: var(--color-function-text);
+  font-weight: 600;
+}
+
+.key--function:hover {
+  background: rgba(100, 255, 218, 0.2);
+}
+
+.key--operator {
+  background: var(--color-operator-bg);
+  color: var(--color-operator-text);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.key--operator:hover {
+  background: rgba(255, 107, 107, 0.25);
+}
+
+.key--equals {
+  background: var(--color-equals-bg);
+  color: var(--color-equals-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.key--equals:hover {
+  background: #7afff0;
+  box-shadow: 0 4px 15px rgba(100, 255, 218, 0.3);
+}
+
+/* ─── Key Press Animation ──────────────────────────────────────────────────── */
+
+@keyframes keyPressRipple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(100, 255, 218, 0);
+  }
+}
+
+.key--pressed {
+  animation: keyPressRipple 0.3s ease-out;
+}
+
+/* ─── Responsive Adjustments ───────────────────────────────────────────────── */
+
+@media (max-width: 400px) {
+  :root {
+    --calculator-width: 100vw;
+    --button-height: 56px;
+    --border-radius: 0px;
+  }
+}
+
+@media (max-height: 600px) {
+  :root {
+    --button-height: 48px;
+  }
+
+  .calculator-screen {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .calculator-display {
+    font-size: 2rem;
+  }
+}
+
+/* ─── Accessibility: Reduced Motion ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator {
+    animation: none;
+  }
+
+  .key {
+    transition: none;
+  }
+
+  .key--pressed {
+    animation: none;
+  }
+}
+
+/* ─── Focus Visible (Keyboard Accessibility) ───────────────────────────────── */
+
+.key:focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 2px;
 }
