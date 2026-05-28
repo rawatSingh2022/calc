@@ -14,13 +14,23 @@ treat the task as a portal-originated workflow.
 For portal-originated workflows:
 
 1. Complete the requested code or content change.
-2. Run the relevant local checks before finalizing.
-   - For this static webpage, prefer the matching plans in `agent-check-plans/`.
-   - Use `agent-check run <plan> --no-llm` for deterministic checks.
-3. Summarize the completed work and check results.
-4. As the final tool/action step, call `create-pr-action-block`.
+2. Summarize the completed work and check results.
+3. As the final tool/action step, call `create-pr-action-block`.
 
 Do not call `create-pr-action-block` before implementation and validation are complete.
+
+### How to call the ActionBlock
+
+After completing all code changes, use the `actionBlock_start` tool with the following parameters:
+
+```json
+{
+  "actionBlockName": "create-pr-action-block",
+  "explanation": ""
+}
+```
+
+Do **not** attempt to call `attempt_completion` until the ActionBlock has been executed and returned its results successfully.
 
 ## Failure Handling
 
