@@ -3,33 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
+    <title>Modern Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <input type="text" class="calculator-display" id="display" disabled />
-        <div class="calculator-keys">
-            <button class="key" data-action="clear">C</button>
-            <button class="key" data-action="delete">←</button>
-            <button class="key" data-action="divide">÷</button>
-            <button class="key" data-action="multiply">×</button>
-            <button class="key">7</button>
-            <button class="key">8</button>
-            <button class="key">9</button>
-            <button class="key" data-action="subtract">−</button>
-            <button class="key">4</button>
-            <button class="key">5</button>
-            <button class="key">6</button>
-            <button class="key" data-action="add">+</button>
-            <button class="key">1</button>
-            <button class="key">2</button>
-            <button class="key">3</button>
-            <button class="key" data-action="equals">=</button>
-            <button class="key">0</button>
-            <button class="key">.</button>
-        </div>
-    </div>
+    <main class="app-shell" aria-label="Calculator application">
+        <section class="hero-copy">
+            <p class="eyebrow">Smart everyday math</p>
+            <h1>Calculator with a clean modern interface.</h1>
+            <p class="hero-description">
+                A refined, responsive calculator experience with tactile controls,
+                clear visual hierarchy, and accessible interaction states.
+            </p>
+        </section>
+
+        <section class="calculator-card" aria-label="Calculator">
+            <div class="calculator">
+                <div class="calculator-display-panel">
+                    <span class="display-label">Result</span>
+                    <input
+                        type="text"
+                        class="calculator-display"
+                        id="display"
+                        value="0"
+                        aria-label="Calculator display"
+                        disabled
+                    />
+                </div>
+
+                <div class="calculator-keys" aria-label="Calculator keys">
+                    <button class="key key-utility" type="button" data-action="clear">C</button>
+                    <button class="key key-utility" type="button" data-action="delete">⌫</button>
+                    <button class="key key-operator" type="button" data-action="divide">÷</button>
+                    <button class="key key-operator" type="button" data-action="multiply">×</button>
+
+                    <button class="key" type="button">7</button>
+                    <button class="key" type="button">8</button>
+                    <button class="key" type="button">9</button>
+                    <button class="key key-operator" type="button" data-action="subtract">−</button>
+
+                    <button class="key" type="button">4</button>
+                    <button class="key" type="button">5</button>
+                    <button class="key" type="button">6</button>
+                    <button class="key key-operator" type="button" data-action="add">+</button>
+
+                    <button class="key" type="button">1</button>
+                    <button class="key" type="button">2</button>
+                    <button class="key" type="button">3</button>
+                    <button class="key key-equals" type="button" data-action="equals">=</button>
+
+                    <button class="key key-zero" type="button">0</button>
+                    <button class="key" type="button" data-action="decimal">.</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
