@@ -1,55 +1,286 @@
+/* ===== CSS Custom Properties (Design Tokens) ===== */
+:root {
+    --color-bg: #1a1a2e;
+    --color-surface: rgba(255, 255, 255, 0.08);
+    --color-surface-hover: rgba(255, 255, 255, 0.12);
+    --color-surface-active: rgba(255, 255, 255, 0.18);
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.5);
+    --color-accent: #e94560;
+    --color-accent-hover: rgba(233, 69, 96, 0.85);
+    --color-function: rgba(165, 177, 194, 0.25);
+    --color-function-hover: rgba(165, 177, 194, 0.4);
+    --color-operator: rgba(233, 69, 96, 0.6);
+    --color-operator-hover: rgba(233, 69, 96, 0.75);
+    --color-number: rgba(255, 255, 255, 0.1);
+    --color-number-hover: rgba(255, 255, 255, 0.18);
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50%;
+
+    --shadow-glow: 0 0 40px rgba(233, 69, 96, 0.15);
+    --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.4);
+    --shadow-key: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    --transition-fast: 120ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+}
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-primary);
+    background: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(26, 26, 46, 0.5) 0%, transparent 50%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===== Calculator Shell (Glassmorphism) ===== */
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: min(360px, 92vw);
+    background: var(--color-surface);
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    animation: fadeIn 0.5s var(--transition-slow) both;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== Display ===== */
 .calculator-display {
-    width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
-    border: none;
-    outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: var(--space-xs);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.display-expression {
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+    color: var(--color-text-secondary);
+    min-height: 1.2em;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    transition: color var(--transition-fast);
+}
+
+.display-value {
+    font-family: var(--font-primary);
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 300;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    transition: transform var(--transition-normal), opacity var(--transition-fast);
+    letter-spacing: -0.02em;
+}
+
+.display-value.is-updated {
+    animation: valuePop var(--transition-normal) ease;
+}
+
+@keyframes valuePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Keypad Grid ===== */
 .calculator-keys {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+    gap: var(--space-sm);
+    padding: var(--space-md);
 }
 
+/* ===== Key Base ===== */
 .key {
-    padding: 20px;
-    font-size: 1.5em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(52px, 10vw, 64px);
     border: none;
-    outline: none;
-    background: #fff;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-primary);
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+    font-weight: 400;
     cursor: pointer;
+    outline: none;
+    overflow: hidden;
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.key::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    pointer-events: none;
 }
 
 .key:active {
-    background-color: #eee;
+    transform: scale(0.94);
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+.key:active::after {
+    opacity: 1;
 }
 
-[key="equals"] {
+/* Focus ring for keyboard users */
+.key:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* ===== Number Keys ===== */
+.key--number {
+    background: var(--color-number);
+    color: var(--color-text-primary);
+}
+
+.key--number:hover {
+    background: var(--color-number-hover);
+}
+
+/* Zero key spans 2 columns */
+.key--zero {
     grid-column: span 2;
+}
+
+/* ===== Operator Keys ===== */
+.key--operator {
+    background: var(--color-operator);
+    color: var(--color-text-primary);
+    font-size: clamp(1.3rem, 3.5vw, 1.5rem);
+}
+
+.key--operator:hover {
+    background: var(--color-operator-hover);
+}
+
+.key--operator.is-active {
+    background: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+/* ===== Function Keys ===== */
+.key--function {
+    background: var(--color-function);
+    color: var(--color-text-primary);
+}
+
+.key--function:hover {
+    background: var(--color-function-hover);
+}
+
+/* ===== Equals Key ===== */
+.key--equals {
+    background: var(--color-accent);
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+.key--equals:hover {
+    background: var(--color-accent-hover);
+}
+
+.key--equals:active {
+    transform: scale(0.94);
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-height: 600px) {
+    .calculator-display {
+        min-height: 80px;
+        padding: var(--space-md) var(--space-md) var(--space-sm);
+    }
+
+    .key {
+        height: clamp(44px, 8vw, 52px);
+    }
+}
+
+@media (min-width: 768px) {
+    .calculator {
+        width: 380px;
+    }
+
+    .calculator-keys {
+        gap: 10px;
+        padding: var(--space-lg);
+    }
+
+    .calculator-display {
+        padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    .calculator {
+        animation: none;
+    }
+
+    .display-value.is-updated {
+        animation: none;
+    }
+
+    .key {
+        transition: none;
+    }
 }
