@@ -21,11 +21,16 @@ Do not call `create-pr-action-block` before implementation and validation are co
 
 ### How to call the ActionBlock
 
-After completing all code changes, use the `actionBlock_start` tool with the following parameters:
+After completing all code changes, use the `actionBlock_start` tool with the current worktree path passed as `params.cwd`.
+
+Use the absolute path of the worktree where the changes were made. Do not use the base project path from `codebolt.project.getProjectPath()`.
 
 ```json
 {
   "actionBlockName": "create-pr-action-block",
+  "params": {
+    "cwd": "/absolute/path/to/current/worktree"
+  },
   "explanation": ""
 }
 ```
@@ -39,5 +44,4 @@ If the requested work cannot be completed, or checks fail and cannot be fixed in
 - Report the blocker clearly.
 - Do not claim the work is complete.
 - If the request came from the portal, still call `create-pr-action-block` as the final step, including the blocker or check failure details.
-
 
