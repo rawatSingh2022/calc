@@ -3,33 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <input type="text" class="calculator-display" id="display" disabled />
-        <div class="calculator-keys">
-            <button class="key" data-action="clear">C</button>
-            <button class="key" data-action="delete">←</button>
-            <button class="key" data-action="divide">÷</button>
-            <button class="key" data-action="multiply">×</button>
-            <button class="key">7</button>
-            <button class="key">8</button>
-            <button class="key">9</button>
-            <button class="key" data-action="subtract">−</button>
-            <button class="key">4</button>
-            <button class="key">5</button>
-            <button class="key">6</button>
-            <button class="key" data-action="add">+</button>
-            <button class="key">1</button>
-            <button class="key">2</button>
-            <button class="key">3</button>
-            <button class="key" data-action="equals">=</button>
-            <button class="key">0</button>
-            <button class="key">.</button>
-        </div>
-    </div>
+    <main class="calculator" role="application" aria-label="Calculator">
+        <section class="calculator-screen">
+            <div class="calculator-expression" id="expression" aria-live="polite"></div>
+            <input
+                type="text"
+                class="calculator-display"
+                id="display"
+                readonly
+                aria-label="Calculator display"
+                value="0"
+            />
+        </section>
+        <section class="calculator-keys" aria-label="Calculator keys">
+            <button class="key key--function" data-action="clear" aria-label="Clear">AC</button>
+            <button class="key key--function" data-action="delete" aria-label="Backspace">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                    <line x1="18" y1="9" x2="12" y2="15"/>
+                    <line x1="12" y1="9" x2="18" y2="15"/>
+                </svg>
+            </button>
+            <button class="key key--operator" data-action="divide" aria-label="Divide">÷</button>
+            <button class="key key--operator" data-action="multiply" aria-label="Multiply">×</button>
+
+            <button class="key key--digit">7</button>
+            <button class="key key--digit">8</button>
+            <button class="key key--digit">9</button>
+            <button class="key key--operator" data-action="subtract" aria-label="Subtract">−</button>
+
+            <button class="key key--digit">4</button>
+            <button class="key key--digit">5</button>
+            <button class="key key--digit">6</button>
+            <button class="key key--operator" data-action="add" aria-label="Add">+</button>
+
+            <button class="key key--digit">1</button>
+            <button class="key key--digit">2</button>
+            <button class="key key--digit">3</button>
+            <button class="key key--equals" data-action="equals" aria-label="Equals" style="grid-row: span 2;">=</button>
+
+            <button class="key key--digit" style="grid-column: span 2;">0</button>
+            <button class="key key--digit" data-action="decimal">.</button>
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
