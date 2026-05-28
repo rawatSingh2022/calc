@@ -3,33 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <input type="text" class="calculator-display" id="display" disabled />
-        <div class="calculator-keys">
-            <button class="key" data-action="clear">C</button>
-            <button class="key" data-action="delete">←</button>
-            <button class="key" data-action="divide">÷</button>
-            <button class="key" data-action="multiply">×</button>
-            <button class="key">7</button>
-            <button class="key">8</button>
-            <button class="key">9</button>
-            <button class="key" data-action="subtract">−</button>
-            <button class="key">4</button>
-            <button class="key">5</button>
-            <button class="key">6</button>
-            <button class="key" data-action="add">+</button>
-            <button class="key">1</button>
-            <button class="key">2</button>
-            <button class="key">3</button>
-            <button class="key" data-action="equals">=</button>
-            <button class="key">0</button>
-            <button class="key">.</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
+    <main class="calculator" role="application" aria-label="Calculator">
+        <section class="calculator-display" aria-live="polite">
+            <div class="display-expression" id="expression" aria-label="Expression"></div>
+            <div class="display-value" id="displayValue" aria-label="Current value">0</div>
+        </section>
+        <section class="calculator-keys" role="group" aria-label="Calculator keys">
+            <button class="key key--function" data-action="clear" aria-label="Clear all">AC</button>
+            <button class="key key--function" data-action="toggle-sign" aria-label="Toggle sign">+/−</button>
+            <button class="key key--function" data-action="percent" aria-label="Percent">%</button>
+            <button class="key key--operator" data-action="divide" aria-label="Divide">÷</button>
+
+            <button class="key key--number" data-digit="7">7</button>
+            <button class="key key--number" data-digit="8">8</button>
+            <button class="key key--number" data-digit="9">9</button>
+            <button class="key key--operator" data-action="multiply" aria-label="Multiply">×</button>
+
+            <button class="key key--number" data-digit="4">4</button>
+            <button class="key key--number" data-digit="5">5</button>
+            <button class="key key--number" data-digit="6">6</button>
+            <button class="key key--operator" data-action="subtract" aria-label="Subtract">−</button>
+
+            <button class="key key--number" data-digit="1">1</button>
+            <button class="key key--number" data-digit="2">2</button>
+            <button class="key key--number" data-digit="3">3</button>
+            <button class="key key--operator" data-action="add" aria-label="Add">+</button>
+
+            <button class="key key--number key--zero" data-digit="0">0</button>
+            <button class="key key--number" data-action="decimal" aria-label="Decimal point">.</button>
+            <button class="key key--equals" data-action="equals" aria-label="Equals">=</button>
+        </section>
+    </main>
+    <script src="script.js" type="module"></script>
 </body>
 </html>
