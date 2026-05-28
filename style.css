@@ -1,55 +1,304 @@
+/* ============================================
+   Design Tokens (CSS Custom Properties)
+   ============================================ */
+:root {
+  /* Color Palette */
+  --color-bg-primary: #0f0f1a;
+  --color-bg-secondary: #1a1a2e;
+  --color-bg-glass: rgba(255, 255, 255, 0.05);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.12);
+  --color-bg-glass-active: rgba(255, 255, 255, 0.18);
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #a0a0b0;
+  --color-accent: #6c63ff;
+  --color-accent-glow: rgba(108, 99, 255, 0.4);
+  --color-operator: #ff6b6b;
+  --color-operator-glow: rgba(255, 107, 107, 0.3);
+  --color-function: #4ecdc4;
+  --color-function-glow: rgba(78, 205, 196, 0.3);
+  --color-equals: #6c63ff;
+  --color-equals-glow: rgba(108, 99, 255, 0.5);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-display-bg: rgba(0, 0, 0, 0.3);
+
+  /* Typography */
+  --font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-display: 2.5rem;
+  --font-size-display-small: 1.4rem;
+  --font-size-button: 1.25rem;
+  --font-size-expression: 0.9rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Sizing */
+  --calculator-max-width: 380px;
+  --button-min-height: 64px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 20px;
+  --border-radius-lg: 28px;
+
+  /* Effects */
+  --shadow-calculator: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 120px rgba(108, 99, 255, 0.1);
+  --shadow-button: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-button-hover: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --backdrop-blur: 20px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background: var(--color-bg-primary);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(255, 107, 107, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(78, 205, 196, 0.05) 0%, transparent 50%);
+  color: var(--color-text-primary);
+  overflow: hidden;
 }
 
+/* ============================================
+   Calculator Container (Glassmorphism)
+   ============================================ */
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: var(--calculator-max-width);
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(var(--backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--backdrop-blur));
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-calculator);
+  overflow: hidden;
+  user-select: none;
 }
 
+/* ============================================
+   Display Area
+   ============================================ */
 .calculator-display {
-    width: 100%;
-    padding: 10px;
-    font-size: 2em;
-    text-align: right;
-    border: none;
-    outline: none;
-    background: #f0f0f0;
-    border-bottom: 1px solid #ccc;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-md);
+  background: var(--color-display-bg);
+  border-bottom: 1px solid var(--color-border);
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
 }
 
+.expression-line {
+  width: 100%;
+  text-align: right;
+  font-size: var(--font-size-expression);
+  color: var(--color-text-secondary);
+  min-height: 1.4em;
+  margin-bottom: var(--spacing-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.expression-line.visible {
+  opacity: 1;
+}
+
+.display-value {
+  width: 100%;
+  text-align: right;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size var(--transition-fast);
+}
+
+.display-value.shrink {
+  font-size: var(--font-size-display-small);
+}
+
+/* ============================================
+   Keypad Grid
+   ============================================ */
 .calculator-keys {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.02);
 }
 
+/* ============================================
+   Buttons
+   ============================================ */
 .key {
-    padding: 20px;
-    font-size: 1.5em;
-    border: none;
-    outline: none;
-    background: #fff;
-    cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  margin: var(--spacing-xs);
+  font-family: var(--font-family);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+  outline: none;
+}
+
+.key:hover {
+  background: var(--color-bg-glass-hover);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .key:active {
-    background-color: #eee;
+  background: var(--color-bg-glass-active);
+  transform: scale(0.96);
 }
 
-[data-action="clear"],
-[data-action="delete"],
-[data-action="equals"] {
-    background-color: #d4d4d2;
+.key:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-[key="equals"] {
-    grid-column: span 2;
+/* Number buttons */
+.key--number {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Operator buttons */
+.key--operator {
+  color: var(--color-operator);
+  border-color: rgba(255, 107, 107, 0.15);
+}
+
+.key--operator:hover {
+  background: rgba(255, 107, 107, 0.1);
+  box-shadow: 0 0 20px var(--color-operator-glow);
+}
+
+.key--operator.active {
+  background: rgba(255, 107, 107, 0.2);
+  box-shadow: 0 0 24px var(--color-operator-glow);
+}
+
+/* Function buttons (C, ←) */
+.key--function {
+  color: var(--color-function);
+  border-color: rgba(78, 205, 196, 0.15);
+}
+
+.key--function:hover {
+  background: rgba(78, 205, 196, 0.1);
+  box-shadow: 0 0 20px var(--color-function-glow);
+}
+
+/* Equals button */
+.key--equals {
+  grid-column: span 2;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-accent), #8b5cf6);
+  border-color: transparent;
+  font-weight: var(--font-weight-semibold);
+}
+
+.key--equals:hover {
+  box-shadow: 0 0 30px var(--color-equals-glow);
+  filter: brightness(1.1);
+}
+
+.key--equals:active {
+  filter: brightness(0.95);
+  transform: scale(0.97);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 420px) {
+  :root {
+    --font-size-display: 2rem;
+    --font-size-button: 1.1rem;
+    --button-min-height: 56px;
+    --spacing-xl: 24px;
+    --spacing-lg: 16px;
+  }
+
+  .calculator {
+    border-radius: var(--border-radius-md);
+  }
+}
+
+@media (max-height: 640px) {
+  :root {
+    --button-min-height: 48px;
+    --spacing-xl: 16px;
+    --spacing-lg: 12px;
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calculator {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes pulseResult {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.display-value.result-flash {
+  animation: pulseResult 0.3s ease;
 }
